@@ -9,6 +9,83 @@ import Contact from '../../components/Contact'
 import { featured } from '../../components/Projects/projects'
 import styles from './page.module.scss'
 
+const historySections = [
+  {
+    id: 'experience',
+    heading: 'Work experience',
+    entries: [
+      {
+        dates: 'Jan 2026 – Present',
+        title: 'Software Engineer',
+        organization: 'WebVoxelStudio',
+        detail: 'Full-time · Remote',
+        summary: 'I build Next.js applications and AI assistants for retail, tourism and corporate clients. I use Python to automate data processing and integrate language models to draft personalized sales follow-ups.'
+      },
+      {
+        dates: 'Jan 2025 – Jan 2026',
+        title: 'Software Developer',
+        organization: 'ValkoWare',
+        summary: 'I built Node.js APIs backed by PostgreSQL and MongoDB. I improved page loads through caching, server-side rendering and query tuning, and contributed to CI/CD pipelines and cloud deployments.'
+      },
+      {
+        dates: 'Jan 2024 – Nov 2024',
+        title: 'Software Engineer',
+        organization: 'Self-employed',
+        detail: 'Freelance · Remote',
+        summary: 'I took small business websites and online stores from the first client demo through launch. I built responsive storefronts with React and Next.js, integrated Stripe Checkout and handled ongoing support.'
+      },
+      {
+        dates: 'Jun 2023 – Dec 2023',
+        title: 'Frontend Developer Intern',
+        organization: 'Introps IT',
+        summary: 'I worked with designers and backend engineers to build reusable React components, interactive menus and navigation that worked across screen sizes.'
+      }
+    ]
+  },
+  {
+    id: 'education',
+    heading: 'Education',
+    entries: [
+      {
+        dates: 'Oct 2023 – Oct 2024',
+        title: 'Solent University',
+        organization: 'Bachelor’s degree in Computer Software Engineering'
+      },
+      {
+        dates: 'Jul 2021 – May 2023',
+        title: 'BCAS Campus',
+        organization: 'Higher National Diploma in Computer Software Engineering'
+      }
+    ]
+  }
+]
+
+function CareerHistory() {
+  return historySections.map(({ id, heading, entries }) => (
+    <section key={id} className={styles.history} aria-labelledby={id}>
+      <h2 id={id}>{heading}</h2>
+      <div className={styles.timeline}>
+        <span className={styles.progress} aria-hidden="true" />
+        <ol>
+        {entries.map(({ dates, title, organization, detail, summary }) => (
+          <li key={organization}>
+            <div className={styles.dates}>
+              {dates}
+              {detail && <small>{detail}</small>}
+            </div>
+            <div className={styles.entry}>
+              <h3>{title}</h3>
+              <p className={styles.organization}>{organization}</p>
+              {summary && <p>{summary}</p>}
+            </div>
+          </li>
+        ))}
+        </ol>
+      </div>
+    </section>
+  ))
+}
+
 const decisions = [
   {
     project: 'The Runway',
@@ -45,6 +122,21 @@ export default function About() {
         duration: 0.7, stagger: 0.07, ease: 'power3.out'
       })
 
+      if (!reduce) {
+        root.querySelectorAll('.' + styles.timeline).forEach(track => {
+          gsap.from(track.querySelector('.' + styles.progress), {
+            scaleY: 0, ease: 'none',
+            scrollTrigger: { trigger: track, start: 'top 78%', end: 'bottom 65%', scrub: 0.35 }
+          })
+          track.querySelectorAll('li').forEach(row => {
+            gsap.from(row.children, {
+              y: 16, opacity: 0.4, stagger: 0.08, ease: 'power2.out',
+              scrollTrigger: { trigger: row, start: 'top 96%', end: 'top 72%', scrub: 0.35 }
+            })
+          })
+        })
+      }
+
       root.querySelectorAll('article').forEach(row => {
         const timeline = gsap.timeline({
           scrollTrigger: { trigger: row, start: 'top 98%', end: 'top 58%', scrub: 0.45 }
@@ -74,7 +166,7 @@ export default function About() {
             <h1 id="about-name">I’m Aasir <em>Wahab</em></h1>
             <p className={styles.lead}>I’m a full-stack software engineer in Dubai with 3+ years of experience building web applications and AI tools.</p>
             <p>I work directly with clients to understand how they work, design the interface and build the APIs. I stay involved through testing and deployment.</p>
-            <p>I use React, Next.js and TypeScript for interfaces, and Node.js, Python, PostgreSQL and MongoDB for backend services. I studied software engineering at Solent University.</p>
+            <p>I use React, Next.js and TypeScript for interfaces, and Node.js, Python, PostgreSQL and MongoDB for backend services.</p>
             <nav aria-label="About me links">
               <Link href="/work">View projects ↗</Link>
               <a href="mailto:aasir@webvoxelstudio.uk">Email me ↗</a>
@@ -82,6 +174,8 @@ export default function About() {
             </nav>
           </div>
         </section>
+
+        <CareerHistory />
 
         <section className={styles.work} aria-labelledby="decisions-title">
           <h2 id="decisions-title">How I make <em>decisions</em></h2>
