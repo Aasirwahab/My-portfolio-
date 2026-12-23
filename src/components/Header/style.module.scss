@@ -45,7 +45,21 @@
     span {
       flex: none;
       width: max-content;
+      transform-origin: right center;
+      transform: scaleX(calc(1 - var(--fold)));
     }
+  }
+}
+
+// The initials and brackets stay visible throughout the contraction.
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    --settle: 260ms cubic-bezier(.2, .65, .3, 1);
+    transition: height var(--settle), border-color var(--settle);
+  }
+  .logo .fold {
+    transition: width var(--settle);
+    span { transition: transform var(--settle); }
   }
 }
 

@@ -14,7 +14,6 @@ export default function Header() {
   useEffect(() => {
     setOpen(false);
     const bar = header.current;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const measure = new ResizeObserver(entries => {
       for (const { target, contentRect } of entries) {
         target.parentElement.style.setProperty('--full', contentRect.width + 'px');
@@ -22,37 +21,20 @@ export default function Header() {
     });
     bar.querySelectorAll('.' + styles.fold + ' > span').forEach(part => measure.observe(part));
 
-    // Follow the scroll continuously. Limit each step so a fast flick or a
-    // missed frame cannot jump straight from the full name to the initials.
-    const progress = () => Math.max(0, Math.min(1, window.scrollY / 210));
-    let current = progress();
-    let frame = 0;
-    let previous = 0;
-    function draw(time) {
-      const target = progress();
-      const dt = previous ? Math.min(34, time - previous) : 16;
-      previous = time;
-      const distance = target - current;
-      if (reduced.matches || Math.abs(distance) < .001) {
-        current = target;
-        previous = frame = 0;
-      } else {
-        const step = Math.min(dt / 430, Math.abs(distance) * (1 - Math.exp(-dt / 105)));
-        current += Math.sign(distance) * step;
-        frame = requestAnimationFrame(draw);
-      }
-      bar.style.setProperty('--fold', reduced.matches ? '0' : current.toFixed(5));
-      bar.style.setProperty('--surface-alpha', Math.min(1, window.scrollY / 70).toString());
-    }
+    // Keep the logo tied to native scroll position, including restored pages.
     function update() {
-      if (!frame) frame = requestAnimationFrame(draw);
+      const y = Math.max(0, window.scrollY);
+      const range = Math.max(1, Math.min(210, document.documentElement.scrollHeight - window.innerHeight));
+      bar.style.setProperty('--fold', String(Math.min(1, y / range)));
+      bar.style.setProperty('--surface-alpha', String(Math.min(1, y / 70)));
     }
-    draw(performance.now());
-    reduced.addEventListener('change', update);
+    update();
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('pageshow', update);
     return () => {
-      cancelAnimationFrame(frame);
-      reduced.removeEventListener('change', update);
+      window.removeEventListener('resize', update);
+      window.removeEventListener('pageshow', update);
       measure.disconnect();
       window.removeEventListener('scroll', update);
     };
