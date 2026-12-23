@@ -12,15 +12,15 @@ export default function Description() {
       </div>
       <div className={styles.content}>
         <p className={styles.lead}>
-          I turn Figma designs into responsive <em>React interfaces.</em>
+          I build software that helps sales teams <em>follow up.</em>
         </p>
         <div className={styles.details}>
-          <p>For Aethereal, I built a gallery to showcase architecture. For Signature Aroma, I designed a storefront where shoppers can browse fragrances.</p>
-          <p>I’m looking for a frontend role where I can work with designers and engineers to build reusable components and refine how they feel to use.</p>
+          <p>I built the first production version of INSIGNAR. After a conversation, a prospect can tap an NFC card to open a personal page, ask questions and book a meeting.</p>
+          <p>For LeadFlow, I built a system that checks imported contacts for errors and duplicates before Claude researches and scores each prospect.</p>
         </div>
         <div className={styles.links}>
           <Link href="/about">More about me <span aria-hidden="true">↗</span></Link>
-          <a href="https://www.linkedin.com/in/aasir-wahab-2b19ba2a1/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/aasirwahab/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>

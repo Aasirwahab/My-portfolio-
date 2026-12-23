@@ -1,27 +1,27 @@
 export const featured = [
   {
+    title: 'INSIGNAR',
+    category: 'AI sales follow-up',
+    image: '/projects/insignar.png',
+    description: 'I built the first production version. An NFC tap or QR scan opens a follow-up page tailored to the sales conversation, with chat and meeting booking.',
+    technologies: ['NFC', 'AI follow-ups', 'Job queues'],
+    link: 'https://insignar.com/'
+  },
+  {
+    title: 'LeadFlow',
+    category: 'Sales CRM',
+    image: '/projects/crm.png',
+    description: 'I built a CRM that validates CSV imports and removes duplicates before Claude researches and scores leads. Teams can track deals from outreach to close.',
+    technologies: ['TypeScript', 'Supabase', 'Trigger.dev'],
+    link: 'https://www.flowlead.live/'
+  },
+  {
     title: 'Union Tower',
     category: 'Interactive property demo',
     image: '/projects/union.png',
     description: 'I built a floor selector and 360° room tours so buyers can compare up to three Dubai Marina residences. Devices without WebGL get a flat view.',
     technologies: ['Next.js', 'WebGL2', 'GSAP'],
     link: 'https://union-tower.vercel.app/'
-  },
-  {
-    title: 'Loomi',
-    category: 'Restaurant reservations',
-    image: '/projects/loomi.png',
-    description: 'I connected a swipeable Emirati menu to a table booking flow. Guests can plan a shared meal and staff get an email when a table is booked.',
-    technologies: ['Next.js', 'TypeScript', 'PostgreSQL'],
-    link: 'https://restaurant-nextjs-nine-smoky.vercel.app/'
-  },
-  {
-    title: 'LeadFlow',
-    category: 'Sales CRM',
-    image: '/projects/crm.png',
-    description: 'I built a background job to validate CSV imports and flag duplicate leads before AI scoring. Row-level security keeps each team’s records separate.',
-    technologies: ['TypeScript', 'Supabase', 'Trigger.dev'],
-    link: 'https://crm-final-zeta.vercel.app/'
   },
   {
     title: 'The Runway',
@@ -32,12 +32,12 @@ export const featured = [
     link: 'https://premium-ecommerce-liart.vercel.app/'
   },
   {
-    title: 'INSIGNAR',
-    category: 'B2B networking',
-    image: '/projects/insignar.png',
-    description: 'I built the first production version, from NFC card registration to AI follow-ups. A tap opens a personal page where prospects can chat or book a meeting.',
-    technologies: ['NFC', 'AI follow-ups', 'Job queues'],
-    link: 'https://insignar.com/'
+    title: 'Loomi',
+    category: 'Restaurant reservations',
+    image: '/projects/loomi.png',
+    description: 'I connected a swipeable Emirati menu to a table booking flow. Guests can plan a shared meal and staff get an email when a table is booked.',
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL'],
+    link: 'https://restaurant-nextjs-nine-smoky.vercel.app/'
   }
 ]
 

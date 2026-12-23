@@ -6,8 +6,8 @@ import SmoothScroll from '../components/SmoothScroll';
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Aasir Wahab | Frontend Developer',
-  description: 'Explore Aasir Wahab’s frontend projects, from React and Next.js interfaces to interactive animation with GSAP and Framer Motion.',
+  title: 'Aasir Wahab | Full-Stack Software Engineer in Dubai',
+  description: 'Aasir Wahab is a full-stack software engineer in Dubai with 3+ years of experience building AI sales tools, web applications and e-commerce sites.',
 }
 
 export default function RootLayout({ children }) {

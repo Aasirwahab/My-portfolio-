@@ -70,15 +70,15 @@ export default function About() {
             <Image src="/aasir-original.png" alt="Aasir Wahab" fill priority unoptimized />
           </figure>
           <div>
-            <p className={styles.status}>Open to frontend roles</p>
+            <p className={styles.status}>Open to full-stack and AI roles</p>
             <h1 id="about-name">I’m Aasir <em>Wahab</em></h1>
-            <p className={styles.lead}>I’m a frontend developer who turns Figma designs into responsive interfaces with React, Next.js and TypeScript.</p>
-            <p>I like working out the small decisions behind an interaction. Where should someone tap to inspect a product? What happens when a 3D tour won’t load?</p>
-            <p>I’m looking for a team where I can prototype with designers, build reusable components and refine them with feedback from engineers and users.</p>
+            <p className={styles.lead}>I’m a full-stack software engineer in Dubai with 3+ years of experience building web applications and AI tools.</p>
+            <p>I work directly with clients to understand how they work, design the interface and build the APIs. I stay involved through testing and deployment.</p>
+            <p>I use React, Next.js and TypeScript for interfaces, and Node.js, Python, PostgreSQL and MongoDB for backend services. I studied software engineering at Solent University.</p>
             <nav aria-label="About me links">
               <Link href="/work">View projects ↗</Link>
               <a href="mailto:aasir@webvoxelstudio.uk">Email me ↗</a>
-              <a href="https://www.linkedin.com/in/aasir-wahab-2b19ba2a1/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://www.linkedin.com/in/aasirwahab/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             </nav>
           </div>
         </section>

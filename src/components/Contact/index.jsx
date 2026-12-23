@@ -54,13 +54,13 @@ export default function Contact() {
         <Image src="/aasir-original.png" width={60} height={60} alt="" />
         <div>
           <strong>Aasir Wahab</strong>
-          <p>Open to frontend roles</p>
+          <p>Open to full-stack and AI roles</p>
         </div>
       </div>
 
       <div className={styles.invite}>
-        <h2 id="contact-heading">Hiring a frontend<br /><em>developer?</em></h2>
-        <a className={styles.cta} href={'mailto:' + email + '?subject=Frontend%20developer%20opportunity'}>
+        <h2 id="contact-heading">Hiring a full-stack<br /><em>engineer?</em></h2>
+        <a className={styles.cta} href={'mailto:' + email + '?subject=Software%20engineering%20opportunity'}>
           Email me <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -73,7 +73,7 @@ export default function Contact() {
         <a href="tel:+971529508473">
           <small>Phone</small>+971 52 950 8473 <span aria-hidden="true">↗</span>
         </a>
-        <a href="https://www.linkedin.com/in/aasir-wahab-2b19ba2a1/" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.linkedin.com/in/aasirwahab/" target="_blank" rel="noopener noreferrer">
           <small>LinkedIn</small>Aasir Wahab <span aria-hidden="true">↗</span>
         </a>
       </address>

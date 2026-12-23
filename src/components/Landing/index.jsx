@@ -87,8 +87,8 @@ export default function Landing() {
         <div className={styles.intro}>
           <p className={styles.status}>Open to work</p>
           <h1>Aasir Wahab</h1>
-          <h2>Frontend <em>Developer</em></h2>
-          <p className={styles.summary}>I build responsive interfaces with React and Next.js, and bring them to life with GSAP.</p>
+          <h2>Full-Stack <em>Engineer</em></h2>
+          <p className={styles.summary}>Based in Dubai, I’ve spent 3+ years building web apps, online stores and AI tools for sales teams.</p>
           <div className={styles.actions}>
             <Link href="/work">View projects <span aria-hidden="true">↗</span></Link>
             <a href="mailto:aasir@webvoxelstudio.uk">Email me <span aria-hidden="true">↗</span></a>

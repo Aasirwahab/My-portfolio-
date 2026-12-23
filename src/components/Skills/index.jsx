@@ -22,14 +22,14 @@ const skills = [
   {
     title: 'Backend & data',
     tools: ['Node.js', 'PostgreSQL', 'Supabase', 'Trigger.dev'],
-    example: 'I built a background job that checks CSV imports for duplicate leads and used row-level security to separate team data.',
-    project: 'LeadFlow'
+    example: 'I connected table reservations to email notifications so restaurant staff know when a guest books a table.',
+    project: 'Loomi'
   },
   {
-    title: 'Interface design',
-    tools: ['Figma', 'Wireframing', 'Prototyping'],
-    example: 'I designed a swipeable menu that lets guests plan a shared meal, check prices and reserve a table.',
-    project: 'Loomi'
+    title: 'AI integration',
+    tools: ['Claude', 'TypeScript', 'Trigger.dev'],
+    example: 'I connected Claude to LeadFlow so sales teams can review each prospect’s research and score before deciding who to contact.',
+    project: 'LeadFlow'
   }
 ]
 

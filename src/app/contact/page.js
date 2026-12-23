@@ -11,7 +11,7 @@ const email = 'aasir@webvoxelstudio.uk'
 const contacts = [
   ['Email', email, 'mailto:' + email],
   ['Phone', '+971 52 950 8473', 'tel:+971529508473'],
-  ['LinkedIn', 'Aasir Wahab', 'https://www.linkedin.com/in/aasir-wahab-2b19ba2a1/']
+  ['LinkedIn', 'Aasir Wahab', 'https://www.linkedin.com/in/aasirwahab/']
 ]
 
 export default function Contact() {
@@ -70,11 +70,11 @@ export default function Contact() {
     <main className={styles.contact} ref={root}>
       <section className={styles.intro} aria-labelledby="contact-title">
         <div>
-          <p className={styles.status}>Open to frontend roles</p>
+          <p className={styles.status}>Open to full-stack and AI roles</p>
           <h1 id="contact-title">Let’s talk about<br /><em>your team.</em></h1>
-          <p className={styles.summary}>I’m Aasir, a frontend developer working with React, Next.js and TypeScript. Send me a job description or tell me what you’re building.</p>
+          <p className={styles.summary}>I’m based in Dubai and open to full-stack engineering and AI application development roles across the UAE. Send me the job description or tell me what your team is building.</p>
           <div className={styles.actions}>
-            <a href={'mailto:' + email + '?subject=Frontend%20developer%20opportunity'}>Email me ↗</a>
+            <a href={'mailto:' + email + '?subject=Software%20engineering%20opportunity'}>Email me ↗</a>
             <button type="button" onClick={copyEmail}>Copy email</button>
             <span role="status">{feedback}</span>
           </div>

@@ -43,7 +43,7 @@ const focus = {
   'Networx London': 'Event discovery',
   'Union Tower': 'Interactive 3D development',
   Loomi: 'Frontend & booking integration',
-  LeadFlow: 'Data processing & access control',
+  LeadFlow: 'AI lead scoring & data validation',
   'The Runway': 'Shopping interactions',
   INSIGNAR: 'Full-stack development'
 }
@@ -124,7 +124,7 @@ export default function Work() {
         <div className={styles.heading}>
           <div>
             <h1>All <em>projects</em></h1>
-            <p>Explore my work in interactive 3D, e-commerce and business software.</p>
+            <p>I build AI tools for sales teams, online stores and interactive property tours.</p>
           </div>
           <div role="group" aria-label="Project layout" className={styles.switcher}>
             <button type="button" aria-pressed={!list} onClick={() => setList(false)}>
