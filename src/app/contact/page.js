@@ -1,99 +1,110 @@
-'use client';
-import { useEffect, useState, useRef } from 'react';
-import styles from './page.module.scss';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import Preloader from '../../components/Preloader';
-import Magnetic from '../../common/Magnetic';
-import Rounded from '../../common/RoundedButton';
+'use client'
+
+import { useLayoutEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import styles from './page.module.scss'
+
+const email = 'aasir@webvoxelstudio.uk'
+const contacts = [
+  ['Email', email, 'mailto:' + email],
+  ['Phone', '+971 52 950 8473', 'tel:+971529508473'],
+  ['LinkedIn', 'Aasir Wahab', 'https://www.linkedin.com/in/aasir-wahab-2b19ba2a1/']
+]
 
 export default function Contact() {
-  const [isLoading, setIsLoading] = useState(true);
+  const root = useRef(null)
+  const timer = useRef(null)
+  const [feedback, setFeedback] = useState('')
 
-  useEffect(() => {
-    let locomotiveScroll;
-    (
-      async () => {
-        const LocomotiveScroll = (await import('locomotive-scroll')).default
-        locomotiveScroll = new LocomotiveScroll();
-
-        setTimeout(() => {
-          setIsLoading(false);
-          document.body.style.cursor = 'default'
-          window.scrollTo(0, 0);
-        }, 2000)
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    const media = gsap.matchMedia()
+    media.add({
+      reduced: '(prefers-reduced-motion: reduce)',
+      regular: '(prefers-reduced-motion: no-preference)'
+    }, ({ conditions }) => {
+      const page = root.current
+      const reduced = conditions.reduced
+      gsap.from(page.querySelectorAll('p, h1, figure, button, section a'), {
+        opacity: reduced ? 0.75 : 0.25, y: reduced ? 0 : 24,
+        duration: 0.75, stagger: 0.065, ease: 'power3.out'
+      })
+      if (!reduced) {
+        gsap.to(page.querySelector('svg'), {
+          rotation: 55, ease: 'none',
+          scrollTrigger: { trigger: page, start: 'top top', end: 'bottom bottom', scrub: 0.6 }
+        })
       }
-    )()
-
+      page.querySelectorAll('address a, footer').forEach(row => {
+        const timeline = gsap.timeline({
+          scrollTrigger: { trigger: row, start: 'top 100%', end: 'clamp(top 72%)', scrub: 0.4 }
+        })
+        timeline.from(row.querySelector('i'), {
+          scaleX: reduced ? 1 : 0, opacity: 0.4, ease: 'power2.out'
+        }).from(row.querySelectorAll('span'), {
+          y: reduced ? 0 : 16, opacity: 0.65, stagger: 0.05
+        }, 0)
+      })
+    })
     return () => {
-      if (locomotiveScroll) {
-        locomotiveScroll.destroy();
-      }
+      media.revert()
+      clearTimeout(timer.current)
     }
   }, [])
 
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email)
+      setFeedback('Email copied')
+    } catch {
+      setFeedback('Select and copy ' + email)
+    }
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setFeedback(''), 4000)
+  }
+
   return (
-    <main className={styles.contact} style={{ backgroundColor: '#141516', minHeight: '100vh' }}>
-      <AnimatePresence mode='wait'>
-        {isLoading && <Preloader />}
-      </AnimatePresence>
-
-      <section className={styles.header}>
-        <h1>Let's Start</h1>
-        <h1>A Project</h1>
-      </section>
-
-      <section className={styles.content}>
-        <div className={styles.details} data-scroll data-scroll-speed="0.1">
-          <div className={styles.item}>
-            <h3>Contact Details</h3>
-            <p>aasir@webvoxelstudio.uk</p>
-            <p>+94 765560229</p>
-          </div>
-
-          <div className={styles.item}>
-            <h3>Socials</h3>
-            <div className={styles.socials}>
-              <Magnetic><a href="https://www.linkedin.com/in/aasir-wahab-2b19ba2a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a></Magnetic>
-            </div>
+    <main className={styles.contact} ref={root}>
+      <section className={styles.intro} aria-labelledby="contact-title">
+        <div>
+          <p className={styles.status}>Open to frontend roles</p>
+          <h1 id="contact-title">Let’s talk about<br /><em>your team.</em></h1>
+          <p className={styles.summary}>I’m Aasir, a frontend developer working with React, Next.js and TypeScript. Send me a job description or tell me what you’re building.</p>
+          <div className={styles.actions}>
+            <a href={'mailto:' + email + '?subject=Frontend%20developer%20opportunity'}>Email me ↗</a>
+            <button type="button" onClick={copyEmail}>Copy email</button>
+            <span role="status">{feedback}</span>
           </div>
         </div>
-
-        <div className={styles.formContainer}>
-          <form>
-            <div className={styles.row}>
-              <div className={styles.field}>
-                <input type="text" id="name" placeholder=" " required />
-                <label htmlFor="name">What's your name?</label>
-              </div>
-              <div className={styles.field}>
-                <input type="email" id="email" placeholder=" " required />
-                <label htmlFor="email">What's your email?</label>
-              </div>
-            </div>
-
-            <div className={styles.field}>
-              <input type="text" id="org" placeholder=" " />
-              <label htmlFor="org">What's the name of your organization?</label>
-            </div>
-
-            <div className={styles.field}>
-              <input type="text" id="services" placeholder=" " />
-              <label htmlFor="services">What services are you looking for?</label>
-            </div>
-
-            <div className={styles.field}>
-              <textarea id="message" rows="4" placeholder=" " required></textarea>
-              <label htmlFor="message">Your message...</label>
-            </div>
-
-            <div className={styles.submit}>
-              <Rounded backgroundColor="#334BD3">
-                <p>Send it!</p>
-              </Rounded>
-            </div>
-          </form>
-        </div>
+        <figure>
+          <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" aria-hidden="true">
+            {Array.from({ length: 18 }, (_, i) => (
+              <ellipse key={i} cx="120" cy="120" rx="119" ry="92" transform={`rotate(${i * 10} 120 120)`} />
+            ))}
+          </svg>
+          <Image src="/aasir-original.png" width={420} height={420} alt="Aasir Wahab" priority unoptimized />
+        </figure>
       </section>
+
+      <address aria-label="Contact details">
+        {contacts.map(([label, value, href]) => (
+          <a key={label} href={href}>
+            <i aria-hidden="true" />
+            <span>{label}</span>
+            <span>{value}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </address>
+
+      <footer>
+        <i aria-hidden="true" />
+        <span>© {new Date().getFullYear()} Aasir Wahab</span>
+        <span><Link href="/work">Projects</Link><Link href="/about">About me</Link></span>
+      </footer>
     </main>
-  );
+  )
 }

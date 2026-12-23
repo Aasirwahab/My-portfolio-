@@ -13,7 +13,7 @@ const navItems = [
     href: "/",
   },
   {
-    title: "Work",
+    title: "Projects",
     href: "/work",
   },
   {
@@ -26,7 +26,7 @@ const navItems = [
   },
 ]
 
-export default function index() {
+export default function Nav({ onClose }) {
 
   const pathname = usePathname();
   const [selectedIndicator, setSelectedIndicator] = useState(pathname);
@@ -37,6 +37,8 @@ export default function index() {
       initial="initial" 
       animate="enter" 
       exit="exit" 
+      data-lenis-prevent=""
+      onClick={event => { if (event.target.closest('a')) onClose() }}
       className={styles.menu}
       >
        <div className={styles.body}>

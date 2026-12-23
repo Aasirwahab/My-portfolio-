@@ -1,238 +1,157 @@
-'use client';
-import { useEffect, useState, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { AnimatePresence } from 'framer-motion';
-import Preloader from '../../components/Preloader';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Image from 'next/image';
-import Rounded from '../../common/RoundedButton';
-import Magnetic from '../../common/Magnetic';
-import Contact from '../../components/Contact';
-import styles from './page.module.scss';
+'use client'
 
-const projects = [
+import { useLayoutEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Contact from '../../components/Contact'
+import { featured, archive } from '../../components/Projects/projects'
+import styles from './page.module.scss'
+
+const additional = [
   {
-    id: 1,
-    title: "Vantange",
-    category: "Web Development",
-    year: "2024",
-    description: "Modern portfolio website with stunning visual design and smooth animations",
-    image: "/vantange.jpg (1).webp",
-    technologies: ["Next.js", "GSAP", "Framer Motion"],
-    color: "#1a1a1a",
-    link: "https://vantange-website-portfilo.vercel.app/"
+    title: 'Yousuf Traders',
+    category: 'Watch store',
+    description: 'The storefront lets shoppers explore watch brands, compare prices in Sri Lankan rupees and check stock on new arrivals.',
+    technologies: ['Product catalog', 'Inventory', 'E-commerce'],
+    link: 'https://yousuftraders.store/',
+    image: '/projects/yousuf-store.jpeg'
   },
   {
-    id: 2,
-    title: "Aethereal",
-    category: "Architecture",
-    year: "2024",
-    description: "Elegant architecture studio website showcasing creative design excellence",
-    image: "/AETHEREAL.jpg.webp",
-    technologies: ["Next.js", "React", "Modern CSS"],
-    color: "#8C8C8C",
-    link: "https://architecture-nextjs-theta.vercel.app/"
+    title: 'Synthesis.AI',
+    category: 'Conversational AI',
+    description: 'An interactive chat preview shows how an assistant can answer an order inquiry and display a delivery update inside the conversation.',
+    technologies: ['Chat interface', 'Motion design', 'SaaS'],
+    link: 'https://ai-chat-saas-mu.vercel.app/',
+    image: '/projects/synthesis.jpg'
   },
   {
-    id: 3,
-    title: "Signature Aroma",
-    category: "E-Commerce",
-    year: "2024",
-    description: "Premium fragrance e-commerce platform with luxurious shopping experience",
-    image: "/eccomerce.webp",
-    technologies: ["E-Commerce", "Web Design", "UI/UX"],
-    color: "#EFE8D3",
-    link: "https://www.signaturearoma.co.uk/"
-  },
-  {
-    id: 4,
-    title: "Paperhold",
-    category: "Web Development",
-    year: "2024",
-    description: "Professional business solutions website with clean and modern aesthetics",
-    image: "/paperhold.webp",
-    technologies: ["Web Development", "UI/UX", "Responsive Design"],
-    color: "#706D63",
-    link: "https://www.paperhold.lk/"
+    title: 'Networx London',
+    category: 'Professional events',
+    description: 'A London events site where founders, operators and investors can explore small gatherings and learn how the network works.',
+    technologies: ['Event discovery', 'Responsive design'],
+    link: 'https://networking-event-website.vercel.app/',
+    image: '/projects/networx.jpg'
   }
-];
+]
 
-const fadeIn = {
-  initial: { opacity: 0, y: 50 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] }
-};
+const gallery = [...featured, ...additional]
+const projects = [...gallery, ...archive]
+const focus = {
+  'Yousuf Traders': 'Watch discovery and availability',
+  'Synthesis.AI': 'Product demo and chat preview',
+  'Networx London': 'Event discovery',
+  'Union Tower': 'Interactive 3D development',
+  Loomi: 'Frontend & booking integration',
+  LeadFlow: 'Data processing & access control',
+  'The Runway': 'Shopping interactions',
+  INSIGNAR: 'Full-stack development'
+}
 
-const staggerContainer = {
-  animate: {
-    transition: {
-      staggerChildren: 0.2
-    }
-  }
-};
+function Project({ project, index, compact }) {
+  const { title, image, link, description, category, technologies } = project
+  return (
+    <article className={compact ? styles.row : styles.feature}>
+      <hr aria-hidden="true" />
+      <a href={link} target="_blank" rel="noopener noreferrer"
+        aria-label={`Visit ${title} in a new tab`}>
+        <figure>
+          <Image src={image} alt={title + ' website preview'} width={1152} height={864}
+            priority={index === 0}
+            sizes={compact ? '140px' : '(max-width: 760px) 88vw, 45vw'} />
+        </figure>
+        <div className={styles.copy}>
+          <div className={styles.meta}>
+            <span>{String(index + 1).padStart(2, '0')}</span> {category}
+          </div>
+          <h3>{title}</h3>
+          {!compact && <h4>{focus[title]}</h4>}
+          <p>{description}</p>
+          <ul>{technologies.map(tool => <li key={tool}>{tool}</li>)}</ul>
+          {!compact && <span className={styles.visit}>View live site ↗</span>}
+        </div>
+        {compact && <span className={styles.arrow} aria-hidden="true">↗</span>}
+      </a>
+    </article>
+  )
+}
 
 export default function Work() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const containerRef = useRef(null);
-  const heroRef = useRef(null);
+  const root = useRef(null)
+  const [list, setList] = useState(false)
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-
-  useEffect(() => {
-    let locomotiveScroll;
-    (
-      async () => {
-        const LocomotiveScroll = (await import('locomotive-scroll')).default
-        locomotiveScroll = new LocomotiveScroll();
-
-        setTimeout(() => {
-          setIsLoading(false);
-          document.body.style.cursor = 'default'
-          window.scrollTo(0, 0);
-        }, 2000)
-      }
-    )()
-
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    const media = gsap.matchMedia()
+    media.add({
+      full: '(prefers-reduced-motion: no-preference)',
+      reduced: '(prefers-reduced-motion: reduce)'
+    }, ({ conditions }) => {
+      const reduced = conditions.reduced
+      root.current.querySelectorAll('article').forEach(card => {
+        const reveal = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 98%',
+            end: 'top 58%',
+            scrub: reduced ? true : 0.45
+          }
+        })
+        reveal.from(card.querySelector('hr'), {
+          scaleX: reduced ? 1 : 0, opacity: 0.45, ease: 'power2.out'
+        }, 0)
+        reveal.from(card.querySelector('.' + styles.copy), {
+          y: reduced ? 0 : 28, opacity: 0.65, ease: 'power2.out'
+        }, 0)
+        if (!reduced && !list) {
+          reveal.from(card.querySelector('img'), {
+            scale: 1.08, ease: 'power2.out', duration: 0.75
+          }, 0)
+        }
+      })
+    })
+    // The footer moves when the compact view changes the document height.
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh())
     return () => {
-      if (locomotiveScroll) {
-        locomotiveScroll.destroy();
-      }
+      cancelAnimationFrame(frame)
+      media.revert()
     }
-  }, [])
-
-  useEffect(() => {
-    // Only run on client
-    if (typeof window === 'undefined') return;
-
-    if (isLoading) return;
-
-    const ctx = gsap.context(() => {
-      // Hero Animation
-      const heroTitle = heroRef.current?.querySelector('.hero-title');
-      const heroSubtitle = heroRef.current?.querySelector('.hero-subtitle');
-
-      if (heroTitle) {
-        gsap.fromTo(heroTitle,
-          { y: 100, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.3 }
-        );
-      }
-
-      if (heroSubtitle) {
-        gsap.fromTo(heroSubtitle,
-          { y: 50, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.6 }
-        );
-      }
-
-      // Work Items Animation
-      gsap.set(".work-item", {
-        y: 1000,
-      });
-
-      // Animate each row
-      const rows = document.querySelectorAll(".row");
-      rows.forEach((row) => {
-        const workItems = row.querySelectorAll(".work-item");
-
-        workItems.forEach((item, itemIndex) => {
-          const isLeftProjectItem = itemIndex === 0;
-          gsap.set(item, {
-            rotation: isLeftProjectItem ? -60 : 60,
-            transformOrigin: "center center",
-          });
-        });
-
-        ScrollTrigger.create({
-          trigger: row,
-          start: "top 80%",
-          onEnter: () => {
-            gsap.to(workItems, {
-              y: 0,
-              rotation: 0,
-              duration: 1,
-              ease: "power4.out",
-              stagger: 0.1,
-            });
-          },
-        });
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [isLoading]);
-
-  // Group projects into pairs for rows
-  const projectRows = [];
-  for (let i = 0; i < projects.length; i += 2) {
-    projectRows.push(projects.slice(i, i + 2));
-  }
+  }, [list])
 
   return (
-    <main ref={containerRef} className={styles.work}>
-      <AnimatePresence mode='wait'>
-        {isLoading && <Preloader />}
-      </AnimatePresence>
-      {/* Hero Section */}
-      <section ref={heroRef} className={styles.hero}>
-        <motion.div
-          style={{ y }}
-          className={styles.heroContent}
-        >
-          <h1 className="hero-title">Selected Work</h1>
-          <p className="hero-subtitle">
-            A selection of my recent web development work. Real projects, real results.
-          </p>
-        </motion.div>
-      </section>
-
-      {/* Projects Section */}
-      <section className={styles.projectsSection}>
-        <div className={styles.projectsContainer}>
-          {projectRows.map((row, rowIndex) => (
-            <div key={rowIndex} className={`${styles.row} row`}>
-              {row.map((project, index) => (
-                <div key={project.id} className={`${styles.workItem} work-item`}>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.projectLink}
-                  >
-                    <div className={styles.projectImage}>
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        style={{ objectFit: 'contain', objectPosition: 'center' }}
-                      />
-                    </div>
-
-                    <div className={styles.projectInfo}>
-                      <div className={styles.projectHeader}>
-                        <h3>{project.title}</h3>
-                        <span className={styles.year}>{project.year}</span>
-                      </div>
-                      <p className={styles.category}>{project.category}</p>
-                    </div>
-                  </a>
-                </div>
-              ))}
-            </div>
-          ))}
+    <main>
+      <div className={styles.work} ref={root}>
+        <div className={styles.heading}>
+          <div>
+            <h1>All <em>projects</em></h1>
+            <p>Explore my work in interactive 3D, e-commerce and business software.</p>
+          </div>
+          <div role="group" aria-label="Project layout" className={styles.switcher}>
+            <button type="button" aria-pressed={!list} onClick={() => setList(false)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z" /></svg>
+              Gallery
+            </button>
+            <button type="button" aria-pressed={list} onClick={() => setList(true)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z" /></svg>
+              List
+            </button>
+          </div>
         </div>
-      </section>
-
-      {/* Footer Contact */}
+        <section aria-label={list ? 'All projects' : 'Featured projects'}>
+          {(list ? projects : gallery).map((project, index) => (
+            <Project key={project.title} project={project} index={index} compact={list} />
+          ))}
+        </section>
+        {!list && (
+          <section>
+            <h2>Earlier <em>work</em></h2>
+            {archive.map((project, index) => (
+              <Project key={project.title} project={project} index={gallery.length + index} compact />
+            ))}
+          </section>
+        )}
+      </div>
       <Contact />
     </main>
-  );
-} 
+  )
+}

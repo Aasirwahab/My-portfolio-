@@ -1,196 +1,147 @@
-.skillsContainer {
+.skills {
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: 66px;
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 5vw;
+  background: #fff;
+  color: #191a1e;
+  padding: clamp(72px, 8vw, 148px) 7vw;
+}
+
+.intro {
+  align-self: start;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(58px, 6.5vw, 128px);
+    font-weight: 500;
+    letter-spacing: -.07em;
+    line-height: .98;
+  }
+
+  em {
+    display: block;
+    font-family: Georgia, serif;
+    font-weight: 400;
+    color: #b6430a;
+    letter-spacing: -.055em;
+  }
+
+  svg {
+    display: block;
+    width: min(22vw, 34vh);
+    margin: 3vw 0 0 -2vw;
+    color: #d75211;
+    stroke-width: .62;
+  }
+}
+
+.list {
+  border-bottom: 1px solid #c9c9c6;
+
+  article {
     position: relative;
-    width: 100vw;
-    height: 100vh;
-    background-color: #ffffff;
-    color: #1C1D20;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    z-index: 1;
-}
+    display: grid;
+    grid-template-columns: 3.5vw 1fr;
+    padding: clamp(28px, 2.7vw, 52px) 0;
+  }
 
-.stickyHeader {
+  hr {
     position: absolute;
-    top: 15%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 5;
+    inset: 0 0 auto;
+    height: 1px;
+    background: #c9c9c6;
+    border: 0;
+    margin: 0;
+    transform-origin: left;
+  }
 
-    h2 {
-        font-size: 4rem;
-        font-weight: 400;
-        text-align: center;
-        margin: 0;
-        text-transform: uppercase;
-        color: #1C1D20;
-        will-change: transform, opacity;
-    }
-}
+  h3 {
+    font-size: clamp(28px, 2.65vw, 54px);
+    letter-spacing: -.05em;
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 0;
+  }
 
-.cardContainer {
-    position: relative;
-    width: 85%;
-    display: flex;
-    perspective: 1000px;
-    transform: translateY(30px);
-    will-change: width;
-    gap: 0;
-}
-
-.card {
-    position: relative;
-    flex: 1;
-    aspect-ratio: 5/7;
-    transform-style: preserve-3d;
-    transform-origin: top center;
-    will-change: transform;
-}
-
-.card1 {
-    border-radius: 20px 0 0 20px;
-}
-
-.card4 {
-    border-radius: 0 20px 20px 0;
-}
-
-.cardFront,
-.cardBack {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    border-radius: inherit;
-    overflow: hidden;
-}
-
-.cardFront {
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-}
-
-.cardBack {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    transform: rotateY(180deg);
-    padding: 2rem;
-    color: white;
-}
-
-.cardNumber {
-    position: absolute;
-    top: 1.5rem;
-    left: 1.5rem;
-    font-size: 1rem;
-    opacity: 0.5;
-}
-
-.cardContent {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-
-    h3 {
-        font-size: 1.4rem;
-        font-weight: 500;
-        margin: 0;
-        line-height: 1.2;
-    }
-
-    p {
-        font-size: 0.9rem;
-        opacity: 0.9;
-        line-height: 1.4;
-        max-width: 90%;
-    }
-}
-
-.tools {
+  ul {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    gap: 6px 12px;
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(14px, 1.05vw, 18px);
+    font-weight: 500;
+  }
+
+  li:not(:last-child)::after {
+    content: '/';
+    margin-left: 12px;
+    color: #9a9997;
+  }
+
+  p {
+    color: #484950;
+    margin: 0;
+    font-size: clamp(16px, 1.22vw, 22px);
+    line-height: 1.55;
+    max-width: 56ch;
+  }
+
+  a {
+    display: inline-flex;
     gap: 8px;
-    margin-top: 0.5rem;
-
-    .tool {
-        padding: 6px 14px;
-        border-radius: 50px;
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        font-size: 0.75rem;
-        color: rgba(255, 255, 255, 0.9);
-        background: rgba(255, 255, 255, 0.1);
-    }
+    align-items: center;
+    margin-top: 18px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid currentColor;
+    font-size: clamp(14px, 1.05vw, 18px);
+    font-weight: 500;
+    &:hover, &:focus-visible { color: #b6430a; }
+  }
 }
 
-/* Responsive - disable animation on mobile */
-@media (max-width: 999px) {
-    .skillsContainer {
-        height: auto;
-        padding: 4rem 2rem;
-    }
-
-    .stickyHeader {
-        position: relative;
-        top: 0;
-        left: 0;
-        transform: none;
-        margin-bottom: 3rem;
-
-        h2 {
-            font-size: 2.5rem;
-            opacity: 1 !important;
-            transform: none !important;
-        }
-    }
-
-    .cardContainer {
-        width: 100%;
-        flex-direction: column;
-        gap: 2rem;
-        transform: none;
-    }
-
-    .card {
-        width: 100%;
-        max-width: 320px;
-        margin: 0 auto;
-        border-radius: 20px !important;
-        transform: none !important;
-    }
-
-    .cardFront {
-        display: none;
-    }
-
-    .cardBack {
-        position: relative;
-        transform: none !important;
-        padding: 2rem;
-        min-height: 280px;
-    }
+.number {
+  color: #b6430a;
+  font-size: clamp(13px, 1vw, 18px);
+  font-weight: 600;
+  padding-top: .5em;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 768px) {
-    .stickyHeader h2 {
-        font-size: 2rem;
-    }
+@media (max-width: 850px) {
+  .skills {
+    display: block;
+    padding: 56px 6vw;
+  }
 
-    .cardContent h3 {
-        font-size: 1.2rem;
-    }
+  .intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 36px;
 
-    .cardContent p {
-        font-size: 0.85rem;
-    }
+    h2 { font-size: clamp(43px, 12vw, 74px); }
+    svg { width: min(25vw, 145px); margin: 0; }
+  }
+
+  .list {
+    article { grid-template-columns: 32px 1fr; }
+    h3 { font-size: clamp(23px, 6vw, 32px); }
+    ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    li { border-left: 2px solid #e7bda6; padding-left: 8px; }
+    li:not(:last-child)::after { content: none; }
+  }
+
+  .number { padding-top: .28em; }
+}
+
+@media (min-width: 851px) and (max-width: 1024px) {
+  .intro h2 { font-size: 6.1vw; }
+}
+@media (max-width: 1024px) {
+  .list a { padding-block: 12px; margin-top: 8px; }
 }

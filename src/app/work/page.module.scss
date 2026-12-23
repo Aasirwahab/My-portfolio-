@@ -1,211 +1,156 @@
 .work {
-  min-height: 100vh;
-  background-color: #fff;
+  padding: clamp(126px, 9vw, 200px) 7vw clamp(68px, 7vw, 150px);
+  color: #191a1e;
+  background: #f4f3ef;
 
-  .hero {
-    height: 100vh;
+  h1, h2, h3, h4, figure, p, ul { margin: 0; }
+  h1, h2, h3 { font-weight: 500; line-height: 1.05; letter-spacing: -.06em; }
+  h1 { font-size: clamp(68px, 7.5vw, 156px); }
+  h2 { font-size: clamp(44px, 5vw, 100px); margin: 5vw 0 3vw; }
+  em { font: italic 1.02em Georgia, serif; letter-spacing: -.05em; color: #b6430a; }
+  p { color: #48494e; line-height: 1.55; font-size: clamp(16px, 1.24vw, 22px); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #b6430a; outline-offset: 5px; }
+  article { position: relative; }
+  hr {
+    border: 0;
+    border-top: 1px solid #c6c5c0;
+    position: absolute;
+    inset: 0 0 auto;
+    margin: 0;
+    transform-origin: left;
+  }
+  article a { display: grid; align-items: center; }
+  figure { overflow: hidden; border-radius: 14px; background: #e4e1dc; }
+  img { display: block; width: 100%; height: auto; }
+  ul {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #ffffff;
-    color: #1C1D20;
-    position: relative;
-    overflow: hidden;
-
-    .heroContent {
-      width: 100%;
-      max-width: 1400px;
-      padding: 0 50px;
-      position: relative;
-      z-index: 3;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      height: 100%;
-      padding-bottom: 100px;
-
-      h1 {
-        font-size: clamp(4rem, 10vw, 12rem);
-        font-weight: 400;
-        margin: 0 0 20px 0;
-        line-height: 1;
-        letter-spacing: -0.02em;
-      }
-
-      p {
-        font-size: clamp(1.2rem, 2vw, 1.5rem);
-        font-weight: 300;
-        line-height: 1.5;
-        opacity: 0.7;
-        margin: 0;
-        max-width: 600px;
-      }
-    }
-  }
-
-  .projectsSection {
-    padding: 100px 50px 550px 50px;
-    max-width: 1400px;
-    margin: 0 auto;
-
-    .projectsContainer {
-      display: flex;
-      flex-direction: column;
-      gap: 3rem;
-      width: 100%;
-    }
-
-    .row {
-      display: flex;
-      width: 100%;
-      gap: 3rem;
-    }
-
-    .workItem {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .projectLink {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      text-decoration: none;
-      color: inherit;
-      width: 100%;
-      height: 100%;
-
-      &:hover {
-        .projectImage {
-          img {
-            transform: scale(1.05);
-          }
-        }
-      }
-    }
-
-    .projectImage {
-      aspect-ratio: 4/3;
-      overflow: hidden;
-      position: relative;
-      width: 100%;
-      border-radius: 20px;
-      background: #f0f0f0;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        transition: transform 0.5s ease-in-out;
-      }
-    }
-
-    .projectInfo {
-      .projectHeader {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-
-        h3 {
-          font-size: 1.5rem;
-          font-weight: 400;
-          margin: 0;
-          color: #1C1D20;
-        }
-
-        .year {
-          color: #999;
-          font-size: 0.9rem;
-        }
-      }
-
-      .category {
-        font-size: 1rem;
-        color: #999;
-        margin: 0.5rem 0 0 0;
-        text-transform: capitalize;
-      }
-    }
-  }
-
-  .cta {
-    background: #f5f5f5;
-    color: #1C1D20;
-    padding: 150px 50px;
-    text-align: center;
-
-    .ctaContent {
-      max-width: 800px;
-      margin: 0 auto;
-
-      h2 {
-        font-size: clamp(2.5rem, 5vw, 4rem);
-        font-weight: 300;
-        margin: 0 0 20px 0;
-        line-height: 1.2;
-      }
-
-      p {
-        font-size: 1.5rem;
-        font-weight: 300;
-        margin: 0 0 50px 0;
-        opacity: 0.8;
-      }
-
-      .ctaButton {
-        p {
-          margin: 0;
-          font-size: 1.1rem;
-          font-weight: 400;
-        }
-      }
-    }
+    flex-wrap: wrap;
+    padding: 0;
+    list-style: none;
+    gap: 8px 14px;
+    font-size: clamp(14px, 1vw, 18px);
+    font-weight: 500;
+    li + li { border-left: 1px solid #c5c3bc; padding-left: 14px; }
   }
 }
 
-// Responsive design
-@media (max-width: 768px) {
-  .work {
-    .hero {
-      .heroContent {
-        h1 {
-          font-size: 3rem;
-        }
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: clamp(32px, 3vw, 66px);
+  p { margin-top: 12px; }
+}
 
-        p {
-          font-size: 1.2rem;
-        }
-      }
-    }
+.switcher {
+  display: flex;
+  flex: none;
+  border: 1px solid #c6c5c0;
+  border-radius: 36px;
+  padding: 4px;
 
-    .projectsSection {
-      padding: 50px 20px 550px 20px;
-
-      .projectsContainer,
-      .row {
-        gap: 60px;
-      }
-
-      .row {
-        flex-direction: column;
-      }
-    }
-
-    .cta {
-      padding: 100px 20px;
-
-      .ctaContent {
-        h2 {
-          font-size: 2.5rem;
-        }
-
-        p {
-          font-size: 1.2rem;
-        }
-      }
-    }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: none;
+    cursor: pointer;
+    padding: 13px 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    background: transparent;
+    color: #191a1e;
+    border-radius: 28px;
+    &[aria-pressed='true'] { background: #191a1e; color: white; }
+    &[aria-pressed='false']:hover { color: #b6430a; }
   }
+  svg { fill: currentColor; width: 14px; }
+}
+
+.meta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  color: #a43b08;
+
+  span { padding-right: 14px; border-right: 1px solid #c6c5c0; }
+}
+
+.feature {
+  a {
+    grid-template-columns: 51% 1fr;
+    gap: 5vw;
+    padding: clamp(34px, 3.4vw, 76px) 0;
+  }
+  h3 { font-size: clamp(42px, 4.8vw, 96px); margin: .27em 0 .45em; }
+  h4 { font-size: clamp(18px, 1.48vw, 28px); letter-spacing: -.025em; font-weight: 550; }
+  p { margin: 9px 0 20px; max-width: 48ch; }
+  .visit {
+    display: inline-block;
+    padding: 15px 22px;
+    margin-top: clamp(24px, 2.5vw, 52px);
+    background: #191a1e;
+    color: white;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  a:is(:hover, :focus-visible) .visit { background: #b6430a; }
+}
+
+.row {
+  a { grid-template-columns: clamp(100px, 11vw, 156px) 1fr auto; gap: 3vw; padding: 26px 0; }
+  h3 { font-size: clamp(26px, 2.35vw, 48px); margin: 8px 0; }
+  p { max-width: 76ch; font-size: 16px; margin-bottom: 12px; }
+  img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .arrow { font-size: 26px; }
+  a:hover h3, a:hover .arrow { color: #b6430a; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work img, .visit { transition: scale .55s ease, background-color .25s; }
+  .work article a:hover img { scale: 1.025; }
+}
+
+@media (max-width: 760px) {
+  .work {
+    padding: 100px 6vw 52px;
+    h1 { font-size: 15vw; }
+    h2 { margin: 40px 0 26px; }
+  }
+  .heading { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 24px; }
+  .feature {
+    a { grid-template-columns: 1fr; gap: 22px; padding: 26px 0 38px; }
+    h3 { margin: 12px 0 18px; }
+    .visit { margin-top: 20px; }
+  }
+  .row {
+    a { grid-template-columns: 1fr auto; gap: 12px; }
+    figure, p { display: none; }
+    h3 { margin: 10px 0 14px; }
+  }
+  .meta { font-size: 11px; }
+  .work ul { gap: 7px 9px; font-size: 13px; li + li { padding-left: 9px; } }
+}
+
+.copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .feature a { grid-template-columns: 46% 1fr; gap: 4vw; }
+  .feature h3 { font-size: 4.6vw; }
+  .feature ul { gap: 6px; font-size: 13px; li + li { padding-left: 6px; } }
+}
+@media (max-width: 360px) {
+  .row a { gap: 6px; }
+  .meta { gap: 8px; font-size: 10px; }
 }

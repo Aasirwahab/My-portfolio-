@@ -1,252 +1,115 @@
-'use client';
-import styles from './style.module.scss';
-import { useRef, useLayoutEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Image from 'next/image';
+'use client'
+
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { featured } from '../Projects/projects'
+import styles from './style.module.scss'
 
 const skills = [
-    {
-        name: 'Frontend Development',
-        description: 'Building responsive, pixel-perfect user interfaces with modern frameworks.',
-        tools: ['React', 'Next.js', 'TypeScript', 'Tailwind'],
-        color: '#BB4B96',
-        image: '/card_cover_1.jpg'
-    },
-    {
-        name: 'Creative Animation',
-        description: 'Creating immersive web experiences with smooth, physics-based interactions.',
-        tools: ['GSAP', 'Framer Motion', 'Three.js', 'WebGL'],
-        color: '#88CE02',
-        image: '/card_cover_2.jpg'
-    },
-    {
-        name: 'Backend & Architecture',
-        description: 'Designing scalable server-side systems and efficient database structures.',
-        tools: ['Node.js', 'Express', 'MongoDB', 'PostgreSQL'],
-        color: '#F7DF1E',
-        image: '/card_cover_3.jpg'
-    },
-    {
-        name: 'UI/UX Design',
-        description: 'Crafting intuitive digital products with a focus on user-centered design principles.',
-        tools: ['Figma', 'Adobe XD', 'Prototyping', 'Wireframing'],
-        color: '#3178C6',
-        image: '/card_cover_1.jpg'
-    }
-];
+  {
+    title: 'Frontend development',
+    tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+    example: 'I built a shoppable lookbook where customers can select individual pieces in a photo or add the full outfit to their bag.',
+    project: 'The Runway'
+  },
+  {
+    title: 'Motion & 3D',
+    tools: ['GSAP', 'Framer Motion', 'Three.js', 'WebGL2'],
+    example: 'I built 360° room tours with WebGL2 and added a flat view for devices without WebGL support.',
+    project: 'Union Tower'
+  },
+  {
+    title: 'Backend & data',
+    tools: ['Node.js', 'PostgreSQL', 'Supabase', 'Trigger.dev'],
+    example: 'I built a background job that checks CSV imports for duplicate leads and used row-level security to separate team data.',
+    project: 'LeadFlow'
+  },
+  {
+    title: 'Interface design',
+    tools: ['Figma', 'Wireframing', 'Prototyping'],
+    example: 'I designed a swipeable menu that lets guests plan a shared meal, check prices and reserve a table.',
+    project: 'Loomi'
+  }
+]
 
 export default function Skills() {
-    const container = useRef(null);
-    const cardContainerRef = useRef(null);
-    const headerRef = useRef(null);
-    const cardRefs = useRef([]);
-    const isGapAnimationCompleted = useRef(false);
-    const isFlipAnimationCompleted = useRef(false);
+  const root = useRef(null)
 
-    useLayoutEffect(() => {
-        gsap.registerPlugin(ScrollTrigger);
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const section = root.current
+      gsap.to(section.querySelector('svg'), {
+        rotation: 95,
+        ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.65 }
+      })
 
-        const mm = gsap.matchMedia();
+      section.querySelectorAll('article').forEach(row => {
+        const reveal = gsap.timeline({
+          scrollTrigger: { trigger: row, start: 'top 96%', end: 'top 62%', scrub: 0.35 }
+        })
+        reveal
+          .from(row.querySelector('hr'), { scaleX: 0, ease: 'power2.out' })
+          .from(row.querySelector('h3'), { y: 22, opacity: 0.55, ease: 'power2.out' }, 0)
+          .from(row.querySelectorAll('li'), {
+            y: 10, opacity: 0.45, stagger: 0.05, ease: 'power2.out'
+          }, 0.08)
+      })
+    })
+    media.add('(min-width: 851px) and (min-height: 550px) and (prefers-reduced-motion: no-preference)', () => {
+      const intro = root.current.querySelector('.' + styles.intro)
+      const list = root.current.querySelector('.' + styles.list)
+      const travel = () => Math.max(0, list.offsetHeight - intro.offsetHeight)
+      gsap.to(intro, {
+        y: travel,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: list,
+          start: 'top 110px',
+          end: () => '+=' + travel(),
+          invalidateOnRefresh: true,
+          scrub: true
+        }
+      })
+    })
+    return () => media.revert()
+  }, [])
 
-        mm.add("(max-width: 999px)", () => {
-            // Mobile: disable animations, reset styles
-            cardRefs.current.forEach(card => {
-                if (card) card.style = "";
-            });
-            if (cardContainerRef.current) cardContainerRef.current.style = "";
-            if (headerRef.current) headerRef.current.style = "";
-            return () => { };
-        });
-
-        mm.add("(min-width: 1000px)", () => {
-            const cardContainer = cardContainerRef.current;
-            const stickyHeader = headerRef.current;
-            const cards = cardRefs.current.filter(Boolean);
-
-            // Reset state
-            isGapAnimationCompleted.current = false;
-            isFlipAnimationCompleted.current = false;
-
-            // Set initial header state
-            gsap.set(stickyHeader, {
-                y: 40,
-                opacity: 0
-            });
-
-            ScrollTrigger.create({
-                trigger: container.current,
-                start: "top top",
-                end: `+=${window.innerHeight * 2.5}px`,
-                scrub: 0.3,
-                pin: true,
-                pinSpacing: true,
-                anticipatePin: 1,
-                invalidateOnRefresh: true,
-                onUpdate: (self) => {
-                    const progress = self.progress;
-
-                    // Header animation (10% - 25%)
-                    if (progress >= 0.1 && progress <= 0.25) {
-                        const headerProgress = gsap.utils.mapRange(0.1, 0.25, 0, 1, progress);
-                        const yValue = gsap.utils.mapRange(0, 1, 40, 0, headerProgress);
-                        const opacityValue = gsap.utils.mapRange(0, 1, 0, 1, headerProgress);
-                        gsap.set(stickyHeader, { y: yValue, opacity: opacityValue });
-                    } else if (progress < 0.1) {
-                        gsap.set(stickyHeader, { y: 40, opacity: 0 });
-                    } else if (progress > 0.25) {
-                        gsap.set(stickyHeader, { y: 0, opacity: 1 });
-                    }
-
-                    // Card container width animation (0% - 25%)
-                    if (progress <= 0.25) {
-                        const widthPercentage = gsap.utils.mapRange(0, 0.25, 85, 75, progress);
-                        gsap.set(cardContainer, { width: `${widthPercentage}%` });
-                    } else {
-                        gsap.set(cardContainer, { width: "75%" });
-                    }
-
-                    // Gap animation at 35%
-                    if (progress >= 0.35 && !isGapAnimationCompleted.current) {
-                        gsap.to(cardContainer, {
-                            gap: "15px",
-                            duration: 0.5,
-                            ease: "power3.out"
-                        });
-                        cards.forEach(card => {
-                            gsap.to(card, {
-                                borderRadius: "20px",
-                                duration: 0.5,
-                                ease: "power3.out"
-                            });
-                        });
-                        isGapAnimationCompleted.current = true;
-                    } else if (progress < 0.35 && isGapAnimationCompleted.current) {
-                        gsap.to(cardContainer, {
-                            gap: "0px",
-                            duration: 0.5,
-                            ease: "power3.out"
-                        });
-                        cards.forEach((card, i) => {
-                            let radius = "0px";
-                            if (i === 0) radius = "20px 0 0 20px";
-                            if (i === cards.length - 1) radius = "0 20px 20px 0";
-                            gsap.to(card, {
-                                borderRadius: radius,
-                                duration: 0.5,
-                                ease: "power3.out"
-                            });
-                        });
-                        isGapAnimationCompleted.current = false;
-                    }
-
-                    // Flip animation at 70%
-                    if (progress >= 0.7 && !isFlipAnimationCompleted.current) {
-                        cards.forEach((card, i) => {
-                            gsap.to(card, {
-                                rotationY: 180,
-                                duration: 0.75,
-                                ease: "power3.inOut",
-                                delay: i * 0.1
-                            });
-                        });
-                        // Side cards tilt
-                        if (cards[0]) {
-                            gsap.to(cards[0], {
-                                y: 30,
-                                rotationZ: -12,
-                                duration: 0.75,
-                                ease: "power3.inOut"
-                            });
-                        }
-                        if (cards[cards.length - 1]) {
-                            gsap.to(cards[cards.length - 1], {
-                                y: 30,
-                                rotationZ: 12,
-                                duration: 0.75,
-                                ease: "power3.inOut"
-                            });
-                        }
-                        isFlipAnimationCompleted.current = true;
-                    } else if (progress < 0.7 && isFlipAnimationCompleted.current) {
-                        cards.forEach((card, i) => {
-                            gsap.to(card, {
-                                rotationY: 0,
-                                duration: 0.75,
-                                ease: "power3.inOut",
-                                delay: (cards.length - 1 - i) * 0.1
-                            });
-                        });
-                        // Reset side cards
-                        if (cards[0]) {
-                            gsap.to(cards[0], {
-                                y: 0,
-                                rotationZ: 0,
-                                duration: 0.75,
-                                ease: "power3.inOut"
-                            });
-                        }
-                        if (cards[cards.length - 1]) {
-                            gsap.to(cards[cards.length - 1], {
-                                y: 0,
-                                rotationZ: 0,
-                                duration: 0.75,
-                                ease: "power3.inOut"
-                            });
-                        }
-                        isFlipAnimationCompleted.current = false;
-                    }
-                }
-            });
-
-            return () => { };
-        });
-
-        return () => mm.revert();
-    }, []);
-
-
-
-    return (
-        <div ref={container} className={styles.skillsContainer}>
-            <div className={styles.stickyHeader}>
-                <h2 ref={headerRef}>Skills & Expertise</h2>
-            </div>
-
-            <div ref={cardContainerRef} className={styles.cardContainer}>
-                {skills.map((skill, index) => (
-                    <div
-                        key={index}
-                        ref={(el) => (cardRefs.current[index] = el)}
-                        className={`${styles.card} ${styles[`card${index + 1}`]}`}
-                    >
-                        <div className={styles.cardFront}>
-                            <Image
-                                src={skill.image}
-                                alt={skill.name}
-                                fill
-                                sizes="(max-width: 768px) 100vw, 25vw"
-                                style={{ objectFit: 'cover' }}
-                            />
-                        </div>
-                        <div
-                            className={styles.cardBack}
-                            style={{ backgroundColor: skill.color }}
-                        >
-                            <span className={styles.cardNumber}>( 0{index + 1} )</span>
-                            <div className={styles.cardContent}>
-                                <h3>{skill.name}</h3>
-                                <p>{skill.description}</p>
-                                <div className={styles.tools}>
-                                    {skill.tools.map((tool, i) => (
-                                        <span key={i} className={styles.tool}>{tool}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
+  return (
+    <section ref={root} className={styles.skills} id="skills" aria-labelledby="skills-title">
+      <div className={styles.intro}>
+        <h2 id="skills-title">Skills <em>in practice</em></h2>
+        <svg viewBox="-110 -110 220 220" fill="none" stroke="currentColor" aria-hidden="true">
+          {Array.from({ length: 32 }, (_, index) => (
+            <ellipse key={index} cx="0" cy="-28" rx="76" ry="49"
+              transform={`rotate(${index * 11.25})`} />
+          ))}
+        </svg>
+      </div>
+      <div className={styles.list}>
+        {skills.map(({ title, tools, example, project }, index) => {
+          const work = featured.find(item => item.title === project)
+          return (
+            <article key={title}>
+              <hr aria-hidden="true" />
+              <span className={styles.number} aria-hidden="true">0{index + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <ul>{tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+                <p>{example}</p>
+                {work && (
+                  <a href={work.link} target="_blank" rel="noopener noreferrer">
+                    View {project} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
 }

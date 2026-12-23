@@ -1,119 +1,86 @@
-'use client';
+'use client'
+
+import { useLayoutEffect, useRef } from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { featured, archive } from './projects'
 import styles from './style.module.scss'
-import { useState, useEffect, useRef } from 'react';
-import Project from './components/project';
-import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import Image from 'next/image';
-import Rounded from '../../common/RoundedButton';
 
-const projects = [
-  {
-    title: "Vantange",
-    src: "/vantange.jpg (1).webp",
-    color: "#000000",
-    link: "https://vantange-website-portfilo.vercel.app/"
-  },
-  {
-    title: "Aethereal",
-    src: "/AETHEREAL.jpg.webp",
-    color: "#8C8C8C",
-    link: "https://architecture-nextjs-theta.vercel.app/"
-  },
-  {
-    title: "Signature Aroma",
-    src: "/eccomerce.webp",
-    color: "#EFE8D3",
-    link: "https://www.signaturearoma.co.uk/"
-  },
-  {
-    title: "Paperhold",
-    src: "/paperhold.webp",
-    color: "#706D63",
-    link: "https://www.paperhold.lk/"
-  }
-]
+export default function Projects({ showArchive = false }) {
+  const root = useRef(null)
+  const Heading = showArchive ? 'h1' : 'h2'
 
-const scaleAnimation = {
-  initial: { scale: 0, x: "-50%", y: "-50%" },
-  enter: { scale: 1, x: "-50%", y: "-50%", transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1] } },
-  closed: { scale: 0, x: "-50%", y: "-50%", transition: { duration: 0.4, ease: [0.32, 0, 0.67, 0] } }
-}
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const section = root.current
+      gsap.from(section.querySelector('header'), {
+        y: 26, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: section, start: 'top 92%', once: true }
+      })
 
-export default function Home() {
-
-  const [modal, setModal] = useState({ active: false, index: 0 })
-  const { active, index } = modal;
-  const modalContainer = useRef(null);
-  const cursor = useRef(null);
-  const cursorLabel = useRef(null);
-
-  let xMoveContainer = useRef(null);
-  let yMoveContainer = useRef(null);
-  let xMoveCursor = useRef(null);
-  let yMoveCursor = useRef(null);
-  let xMoveCursorLabel = useRef(null);
-  let yMoveCursorLabel = useRef(null);
-
-  useEffect(() => {
-    //Move Container
-    xMoveContainer.current = gsap.quickTo(modalContainer.current, "left", { duration: 0.8, ease: "power3" })
-    yMoveContainer.current = gsap.quickTo(modalContainer.current, "top", { duration: 0.8, ease: "power3" })
-    //Move cursor
-    xMoveCursor.current = gsap.quickTo(cursor.current, "left", { duration: 0.5, ease: "power3" })
-    yMoveCursor.current = gsap.quickTo(cursor.current, "top", { duration: 0.5, ease: "power3" })
-    //Move cursor label
-    xMoveCursorLabel.current = gsap.quickTo(cursorLabel.current, "left", { duration: 0.45, ease: "power3" })
-    yMoveCursorLabel.current = gsap.quickTo(cursorLabel.current, "top", { duration: 0.45, ease: "power3" })
+      section.querySelectorAll('article').forEach((card, index) => {
+        const frame = card.querySelector('figure')
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: card, start: 'top 98%', end: 'top 48%', scrub: 0.45
+          }
+        })
+        const delay = index % 2 && window.innerWidth > 760 ? 0.09 : 0
+        timeline.from(frame, {
+          y: 38, scale: 0.965, duration: 1, ease: 'power2.out'
+        }, delay).from(frame.querySelector('img'), {
+          scale: 1.08, duration: 1.15, ease: 'power2.out'
+        }, delay).from(card.querySelector('h3'), {
+          y: 18, duration: 0.8, ease: 'power2.out'
+        }, delay + 0.15)
+      })
+    })
+    return () => media.revert()
   }, [])
 
-  const moveItems = (x, y) => {
-    xMoveContainer.current(x)
-    yMoveContainer.current(y)
-    xMoveCursor.current(x)
-    yMoveCursor.current(y)
-    xMoveCursorLabel.current(x)
-    yMoveCursorLabel.current(y)
-  }
-  const manageModal = (active, index, x, y) => {
-    moveItems(x, y)
-    setModal({ active, index })
-  }
-
   return (
-    <main onMouseMove={(e) => { moveItems(e.clientX, e.clientY) }} className={styles.projects}>
-      <div className={styles.body}>
-        {
-          projects.map((project, index) => {
-            return <Project index={index} title={project.title} link={project.link} manageModal={manageModal} key={index} />
-          })
-        }
+    <section id="projects" ref={root} aria-labelledby="projects-heading"
+      className={showArchive ? styles.full : styles.projects}>
+      <header className={styles.heading}>
+        <Heading id="projects-heading">Selected <em>projects</em></Heading>
+        {!showArchive && <Link href="/work">All projects <span aria-hidden="true">↗</span></Link>}
+      </header>
+      <div className={styles.grid}>
+        {featured.map(project => (
+          <article key={project.title}>
+            <a href={project.link} target="_blank" rel="noopener noreferrer"
+              aria-label={`Visit ${project.title} in a new tab`}>
+              <figure>
+                <Image src={project.image} width={1152} height={864}
+                  alt={`${project.title} website preview`}
+                  sizes="(max-width: 760px) 88vw, 42vw" />
+              </figure>
+              <div className={styles.info}>
+                <div className={styles.category}>{project.category}</div>
+                <h3>{project.title}<span aria-hidden="true">↗</span></h3>
+                <p>{project.description}</p>
+                <ul>{project.technologies.map(tool => <li key={tool}>{tool}</li>)}</ul>
+              </div>
+            </a>
+          </article>
+        ))}
       </div>
-      <Rounded>
-        <p>More work</p>
-      </Rounded>
-      <>
-        <motion.div ref={modalContainer} variants={scaleAnimation} initial="initial" animate={active ? "enter" : "closed"} className={styles.modalContainer}>
-          <div style={{ top: index * -100 + "%" }} className={styles.modalSlider}>
-            {
-              projects.map((project, index) => {
-                const { src, color } = project
-                return <div className={styles.modal} style={{ backgroundColor: color }} key={`modal_${index}`}>
-                  <Image
-                    src={src}
-                    width={300}
-                    height={200}
-                    alt="image"
-                    style={{ height: 'auto' }}
-                  />
-                </div>
-              })
-            }
-          </div>
-        </motion.div>
-        <motion.div ref={cursor} className={styles.cursor} variants={scaleAnimation} initial="initial" animate={active ? "enter" : "closed"}></motion.div>
-        <motion.div ref={cursorLabel} className={styles.cursorLabel} variants={scaleAnimation} initial="initial" animate={active ? "enter" : "closed"}>View</motion.div>
-      </>
-    </main>
+      {showArchive && (
+        <div className={styles.archive}>
+          <h2>Earlier projects</h2>
+          {archive.map(project => (
+            <a key={project.title} href={project.link} target="_blank" rel="noopener noreferrer">
+              <Image src={project.image} width={144} height={96} alt="" />
+              <div><h3>{project.title}</h3><p>{project.description}</p></div>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
   )
 }

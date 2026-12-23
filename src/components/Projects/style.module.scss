@@ -1,127 +1,171 @@
-.projects {
+.projects, .full {
+  padding: 0 7vw clamp(72px, 9vw, 160px);
+  background: #f5f5f3;
+  color: #191a1e;
+  scroll-margin-top: 66px;
+
+  h1, h2, h3, p, figure, ul { margin: 0; }
+  a:focus-visible { outline: 3px solid #b6430a; outline-offset: 6px; }
+}
+
+.full { padding-top: 68px; }
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(50px, 6vw, 108px) 0 clamp(32px, 3.6vw, 68px);
+
+  h1, h2 {
+    font-weight: 500;
+    letter-spacing: -.065em;
+    font-size: clamp(44px, 6vw, 112px);
+    line-height: 1;
+  }
+
+  em {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -.055em;
+    color: #b6430a;
+  }
+
+  a {
+    white-space: nowrap;
+    font-weight: 500;
+    padding-bottom: 8px;
+    border-bottom: 1px solid;
+    &:hover { color: #b6430a; }
+    span { margin-left: 8px; }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(52px, 5.5vw, 96px) 3vw;
+
+  a { display: block; }
+
+  figure {
+    overflow: hidden;
+    border-radius: 14px;
+    background: #e8e8e6;
+    box-shadow: 0 0 0 1px #17181b10;
+
+    img { width: 100%; height: auto; display: block; }
+  }
+
+  article:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    a {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3vw;
+      align-items: center;
+      border-block: 1px solid #ccc;
+      padding-block: 4vw;
+    }
+    .info { padding: 0 3vw; }
+  }
+}
+
+.info {
+  padding-top: 26px;
+  .category {
+    color: #a03c0b;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: .095em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: clamp(32px, 3.1vw, 62px);
+    font-weight: 500;
+    letter-spacing: -.055em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-block: 6px 12px;
+    span {
+      display: grid;
+      place-items: center;
+      width: 1.6em;
+      height: 1.6em;
+      border-radius: 50%;
+      border: 1px solid #b9b9b5;
+      font-size: .63em;
+      letter-spacing: normal;
+    }
+  }
+
+  p {
+    color: #44464b;
+    font-size: clamp(16px, 1.22vw, 22px);
+    line-height: 1.55;
+    max-width: 58ch;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 20px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    li + li { border-left: 1px solid #bbb; padding-left: 14px; }
+  }
+}
+
+.archive {
+  padding-top: 64px;
+
+  h2 { font-size: clamp(30px, 3.5vw, 60px); font-weight: 500; letter-spacing: -.05em; margin-bottom: 32px; }
+  a {
     display: flex;
     align-items: center;
-    padding-left: 200px;
-    padding-right: 200px;
-    flex-direction: column;
-    margin-top: 300px;
-
-    .body {
-        max-width: 1400px;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 100px;
-    }
-
-    .modalContainer {
-        height: 350px;
-        width: 400px;
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        background-color: white;
-        pointer-events: none;
-        overflow: hidden;
-        z-index: 3;
-    }
-
-    .modalSlider {
-        height: 100%;
-        width: 100%;
-        position: relative;
-        transition: top 0.5s cubic-bezier(0.76, 0, 0.24, 1);
-    }
-
-    .modal {
-        height: 100%;
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .modal img {
-        height: auto;
-    }
-
-    .cursor,
-    .cursorLabel {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        background-color: #455CE9;
-        color: white;
-        position: fixed;
-        z-index: 3;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 14px;
-        font-weight: 300;
-        pointer-events: none;
-    }
-
-    .cursorLabel {
-        background-color: transparent;
-    }
-
-
+    gap: 3vw;
+    padding: 22px 0;
+    border-top: 1px solid #ccc;
+    &:hover { color: #a03c0b; }
+  }
+  img { object-fit: cover; border-radius: 6px; }
+  h3 { font-size: clamp(22px, 2.3vw, 42px); font-weight: 500; letter-spacing: -.04em; }
+  p { line-height: 1.5; margin-top: 6px; }
+  span { margin-left: auto; font-size: 24px; }
 }
 
-
-
-
-@media (max-width: 1024px) {
-    .projects {
-        padding-left: 100px;
-        padding-right: 100px;
-        margin-top: 200px;
-
-        .modalContainer {
-            width: 300px;
-            height: 250px;
-        }
-
-        .cursor,
-        .cursorLabel {
-            width: 60px;
-            height: 60px;
-            font-size: 12px;
-        }
+@media (prefers-reduced-motion: no-preference) {
+  .grid {
+    figure img, h3 span { transition: scale .5s ease, color .3s, background-color .3s; }
+    a:is(:hover, :focus-visible) {
+      figure img { scale: 1.025; }
+      h3 span { background: #191a1e; color: white; }
     }
+  }
 }
 
-@media (max-width: 768px) {
-    .projects {
-        padding: 0 40px;
-        margin-top: 150px;
-
-        .body {
-            margin-bottom: 50px;
-        }
-
-        .modalContainer {
-            width: 250px;
-            height: 200px;
-        }
+@media (max-width: 760px) {
+  .projects, .full { padding-inline: 6vw; }
+  .heading {
+    flex-wrap: wrap;
+    h1, h2 { font-size: 10.8vw; }
+    a { font-size: 14px; }
+  }
+  .grid {
+    display: block;
+    article + article { margin-top: 48px; }
+    article:last-child:nth-child(odd) {
+      a { display: block; border: none; padding: 0; }
+      .info { padding: 20px 0 0; }
     }
-}
-
-@media (max-width: 480px) {
-    .projects {
-        padding: 0 20px;
-        margin-top: 100px;
-
-        .modalContainer {
-            display: none; // Hide hover modal on mobile as there's no hover
-        }
-
-        .cursor,
-        .cursorLabel {
-            display: none;
-        }
-    }
+  }
+  .info { padding-top: 20px; }
+  .archive {
+    img { width: 22vw; height: 18vw; }
+    p { font-size: 14px; }
+  }
 }

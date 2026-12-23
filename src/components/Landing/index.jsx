@@ -1,70 +1,101 @@
 'use client'
+
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image from 'next/image'
+import Link from 'next/link'
 import styles from './style.module.scss'
-import { useRef, useLayoutEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/all';
-import { slideUp } from './animation';
-import { motion } from 'framer-motion';
 
-export default function Home() {
+const skills = [
+  ['React', 'react'], ['Next.js', 'nextdotjs'], ['JavaScript', 'javascript'],
+  ['GSAP', 'greensock'], ['Framer Motion', 'framer'], ['Sass', 'sass'],
+  ['Figma', 'figma'], ['WebGL', 'webgl']
+]
 
-  const firstText = useRef(null);
-  const secondText = useRef(null);
-  const slider = useRef(null);
-  let xPercent = 0;
-  let direction = -1;
+function SkillsMarquee() {
+  return (
+    <div className={styles.marquee}>
+      <div className={styles.track}>
+        {[0, 1].map(copy => (
+          <div key={copy} className={styles.sequence} aria-hidden={copy === 1}>
+            {skills.map(([skill, icon]) => (
+              <span key={skill}>
+                <Image src={'/skills/' + icon + '.svg'} alt="" width={32} height={32} />
+                {skill}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function Landing() {
+  const root = useRef(null)
 
   useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.to(slider.current, {
-      scrollTrigger: {
-        trigger: document.documentElement,
-        scrub: 0.25,
-        start: 0,
-        end: window.innerHeight,
-        onUpdate: e => direction = e.direction * -1
-      },
-      x: "-500px",
+    gsap.registerPlugin(ScrollTrigger)
+    const motion = gsap.matchMedia()
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const section = root.current
+      const intro = section.querySelector('.' + styles.intro)
+      const portrait = section.querySelector('.' + styles.portrait)
+      const contours = section.querySelector('svg')
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from(portrait, { y: 45, opacity: 0, duration: 1 })
+        .from(intro.children, { y: 26, opacity: 0, stagger: 0.085, duration: 0.75 }, 0)
+        .from(contours.children, {
+          strokeDashoffset: 1, duration: 1.3, stagger: 0.055, ease: 'power2.inOut'
+        }, 0.1)
+
+      gsap.to(contours, {
+        yPercent: 12, ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.5 }
+      })
     })
-    requestAnimationFrame(animate);
+    motion.add('(prefers-reduced-motion: reduce)', () => {
+      const section = root.current
+      gsap.from(section.querySelectorAll('h1, h2, svg'), {
+        opacity: 0.65, duration: 0.45, stagger: 0.06, ease: 'power1.out'
+      })
+    })
+    return () => motion.revert()
   }, [])
 
-  const animate = () => {
-    if (xPercent < -100) {
-      xPercent = 0;
-    }
-    else if (xPercent > 0) {
-      xPercent = -100;
-    }
-    gsap.set(firstText.current, { xPercent: xPercent })
-    gsap.set(secondText.current, { xPercent: xPercent })
-    requestAnimationFrame(animate);
-    xPercent += 0.1 * direction;
-  }
-
   return (
-    <motion.main variants={slideUp} initial="initial" animate="enter" className={styles.landing}>
-      <Image
-        src="/Black and Gray Minimalist Creative Portfolio Presentation.png"
-        fill={true}
-        alt="background"
-        sizes="100vw"
-        priority
-      />
-      <div className={styles.sliderContainer}>
-        <div ref={slider} className={styles.slider}>
-          <p ref={firstText}>Freelance Web Developer -</p>
-          <p ref={secondText}>Freelance Web Developer -</p>
+    <section ref={root} className={styles.landing}>
+      <div className={styles.layout}>
+        <div className={styles.visual}>
+          <svg viewBox="0 0 400 520" fill="none" aria-hidden="true">
+            {Array.from({ length: 5 }, (_, i) => (
+              <ellipse key={i} cx="200" cy="276" rx={215 + i * 10} ry={268 + i * 10}
+                transform="rotate(28 200 276)" pathLength="1" strokeDasharray="1" />
+            ))}
+            </svg>
+          <div className={styles.portrait}>
+            <Image
+              src="/aasir-original.png"
+              unoptimized
+              alt="Aasir Wahab"
+              fill
+              priority
+            />
+        </div>
+        </div>
+        <div className={styles.intro}>
+          <p className={styles.status}>Open to work</p>
+          <h1>Aasir Wahab</h1>
+          <h2>Frontend <em>Developer</em></h2>
+          <p className={styles.summary}>I build responsive interfaces with React and Next.js, and bring them to life with GSAP.</p>
+          <div className={styles.actions}>
+            <Link href="/work">View projects <span aria-hidden="true">↗</span></Link>
+            <a href="mailto:aasir@webvoxelstudio.uk">Email me <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
-      <div data-scroll data-scroll-speed={0.1} className={styles.description}>
-        <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M8 8.5C8.27614 8.5 8.5 8.27614 8.5 8L8.5 3.5C8.5 3.22386 8.27614 3 8 3C7.72386 3 7.5 3.22386 7.5 3.5V7.5H3.5C3.22386 7.5 3 7.72386 3 8C3 8.27614 3.22386 8.5 3.5 8.5L8 8.5ZM0.646447 1.35355L7.64645 8.35355L8.35355 7.64645L1.35355 0.646447L0.646447 1.35355Z" fill="white" />
-        </svg>
-        <p>Web Designer</p>
-        <p>& Developer</p>
-      </div>
-    </motion.main>
+      <SkillsMarquee />
+    </section>
   )
 }

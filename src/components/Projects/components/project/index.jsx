@@ -14,7 +14,7 @@ export default function index({ index, title, link, manageModal }) {
             className={styles.project}
         >
             <h2>{title}</h2>
-            <p>Design & Development</p>
+            <p>{["Next.js · GSAP", "React · Next.js", "E-commerce · UI/UX", "Responsive design"][index]} ↗</p>
         </a>
     )
 }
