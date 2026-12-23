@@ -5,11 +5,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { hiringEmail, hiringLink, workEmail } from '../../contact'
 import styles from './page.module.scss'
 
-const email = 'aasir@webvoxelstudio.uk'
 const contacts = [
-  ['Email', email, 'mailto:' + email],
+  ['Hiring', hiringEmail, 'mailto:' + hiringEmail],
+  ['Client work', workEmail, 'mailto:' + workEmail],
   ['Phone', '+971 52 950 8473', 'tel:+971529508473'],
   ['LinkedIn', 'Aasir Wahab', 'https://www.linkedin.com/in/aasirwahab/']
 ]
@@ -57,10 +58,10 @@ export default function Contact() {
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(email)
+      await navigator.clipboard.writeText(hiringEmail)
       setFeedback('Email copied')
     } catch {
-      setFeedback('Select and copy ' + email)
+      setFeedback('Select and copy ' + hiringEmail)
     }
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setFeedback(''), 4000)
@@ -74,8 +75,8 @@ export default function Contact() {
           <h1 id="contact-title">Let’s talk about<br /><em>your team.</em></h1>
           <p className={styles.summary}>I’m a Full-Stack AI Engineer based in Dubai and open to opportunities across the UAE. Send me the job description or tell me what your team is building.</p>
           <div className={styles.actions}>
-            <a href={'mailto:' + email + '?subject=Full-Stack%20AI%20Engineer%20opportunity'}>Email me ↗</a>
-            <button type="button" onClick={copyEmail}>Copy email</button>
+            <a href={hiringLink}>Email me ↗</a>
+            <button type="button" onClick={copyEmail}>Copy hiring email</button>
             <span role="status">{feedback}</span>
           </div>
         </div>

@@ -5,6 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Image from 'next/image'
 import Link from 'next/link'
+import { hiringLink } from '../../contact'
 import styles from './style.module.scss'
 
 const skills = [
@@ -91,7 +92,7 @@ export default function Landing() {
           <p className={styles.summary}>I build web apps and AI tools with Next.js, TypeScript, Python and large language models. Based in Dubai with 3+ years in software engineering.</p>
           <div className={styles.actions}>
             <Link href="/work">View projects <span aria-hidden="true">↗</span></Link>
-            <a href="mailto:aasir@webvoxelstudio.uk">Email me <span aria-hidden="true">↗</span></a>
+            <a href={hiringLink}>Email me <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>

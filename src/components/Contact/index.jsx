@@ -4,9 +4,8 @@ import Image from 'next/image'
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { hiringEmail, hiringLink } from '../../contact'
 import styles from './style.module.scss'
-
-const email = 'aasir@webvoxelstudio.uk'
 
 export default function Contact() {
   const footer = useRef(null)
@@ -60,15 +59,15 @@ export default function Contact() {
 
       <div className={styles.invite}>
         <h2 id="contact-heading">Hiring a Full-Stack<br /><em>AI Engineer?</em></h2>
-        <a className={styles.cta} href={'mailto:' + email + '?subject=Full-Stack%20AI%20Engineer%20opportunity'}>
+        <a className={styles.cta} href={hiringLink}>
           Email me <span aria-hidden="true">↗</span>
         </a>
       </div>
 
       <hr />
       <address>
-        <a href={'mailto:' + email}>
-          <small>Email</small>{email} <span aria-hidden="true">↗</span>
+        <a href={'mailto:' + hiringEmail}>
+          <small>Hiring</small>{hiringEmail} <span aria-hidden="true">↗</span>
         </a>
         <a href="tel:+971529508473">
           <small>Phone</small>+971 52 950 8473 <span aria-hidden="true">↗</span>

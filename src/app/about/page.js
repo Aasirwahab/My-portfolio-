@@ -7,6 +7,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Contact from '../../components/Contact'
 import { featured } from '../../components/Projects/projects'
+import { hiringLink } from '../../contact'
 import styles from './page.module.scss'
 
 const historySections = [
@@ -169,7 +170,7 @@ export default function About() {
             <p>I use React, Next.js and TypeScript for interfaces, and Node.js, Python, PostgreSQL and MongoDB for backend services.</p>
             <nav aria-label="About me links">
               <Link href="/work">View projects ↗</Link>
-              <a href="mailto:aasir@webvoxelstudio.uk">Email me ↗</a>
+              <a href={hiringLink}>Email me ↗</a>
               <a href="https://www.linkedin.com/in/aasirwahab/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             </nav>
           </div>
