@@ -54,13 +54,13 @@ export default function Contact() {
         <Image src="/aasir-original.png" width={60} height={60} alt="" />
         <div>
           <strong>Aasir Wahab</strong>
-          <p>Open to full-stack and AI roles</p>
+          <p>Open to Full-Stack AI roles</p>
         </div>
       </div>
 
       <div className={styles.invite}>
-        <h2 id="contact-heading">Hiring a full-stack<br /><em>engineer?</em></h2>
-        <a className={styles.cta} href={'mailto:' + email + '?subject=Software%20engineering%20opportunity'}>
+        <h2 id="contact-heading">Hiring a Full-Stack<br /><em>AI Engineer?</em></h2>
+        <a className={styles.cta} href={'mailto:' + email + '?subject=Full-Stack%20AI%20Engineer%20opportunity'}>
           Email me <span aria-hidden="true">↗</span>
         </a>
       </div>

@@ -6,8 +6,8 @@ import SmoothScroll from '../components/SmoothScroll';
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Aasir Wahab | Full-Stack Software Engineer in Dubai',
-  description: 'Aasir Wahab is a full-stack software engineer in Dubai with 3+ years of experience building AI sales tools, web applications and e-commerce sites.',
+  title: 'Aasir Wahab | Full-Stack AI Engineer in Dubai',
+  description: 'Aasir Wahab is a Full-Stack AI Engineer in Dubai with 3+ years of experience building AI sales tools, web applications and e-commerce sites.',
 }
 
 export default function RootLayout({ children }) {

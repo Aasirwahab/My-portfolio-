@@ -70,11 +70,11 @@ export default function Contact() {
     <main className={styles.contact} ref={root}>
       <section className={styles.intro} aria-labelledby="contact-title">
         <div>
-          <p className={styles.status}>Open to full-stack and AI roles</p>
+          <p className={styles.status}>Open to Full-Stack AI roles</p>
           <h1 id="contact-title">Let’s talk about<br /><em>your team.</em></h1>
-          <p className={styles.summary}>I’m based in Dubai and open to full-stack engineering and AI application development roles across the UAE. Send me the job description or tell me what your team is building.</p>
+          <p className={styles.summary}>I’m a Full-Stack AI Engineer based in Dubai and open to opportunities across the UAE. Send me the job description or tell me what your team is building.</p>
           <div className={styles.actions}>
-            <a href={'mailto:' + email + '?subject=Software%20engineering%20opportunity'}>Email me ↗</a>
+            <a href={'mailto:' + email + '?subject=Full-Stack%20AI%20Engineer%20opportunity'}>Email me ↗</a>
             <button type="button" onClick={copyEmail}>Copy email</button>
             <span role="status">{feedback}</span>
           </div>

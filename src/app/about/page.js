@@ -162,10 +162,10 @@ export default function About() {
             <Image src="/aasir-original.png" alt="Aasir Wahab" fill priority unoptimized />
           </figure>
           <div>
-            <p className={styles.status}>Open to full-stack and AI roles</p>
+            <p className={styles.status}>Open to Full-Stack AI roles</p>
             <h1 id="about-name">I’m Aasir <em>Wahab</em></h1>
-            <p className={styles.lead}>I’m a full-stack software engineer in Dubai with 3+ years of experience building web applications and AI tools.</p>
-            <p>I work directly with clients to understand how they work, design the interface and build the APIs. I stay involved through testing and deployment.</p>
+            <p className={styles.lead}>I’m a Full-Stack AI Engineer based in Dubai with 3+ years of experience building software.</p>
+            <p>I work directly with clients to design, build and deploy web applications. My AI work includes assistants that draft sales follow-ups and a CRM that uses Claude to research and score leads.</p>
             <p>I use React, Next.js and TypeScript for interfaces, and Node.js, Python, PostgreSQL and MongoDB for backend services.</p>
             <nav aria-label="About me links">
               <Link href="/work">View projects ↗</Link>

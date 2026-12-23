@@ -45,7 +45,7 @@ const focus = {
   Loomi: 'Frontend & booking integration',
   LeadFlow: 'AI lead scoring & data validation',
   'The Runway': 'Shopping interactions',
-  INSIGNAR: 'Full-stack development'
+  INSIGNAR: 'Full-stack development & AI follow-ups'
 }
 
 function Project({ project, index, compact }) {
@@ -124,7 +124,7 @@ export default function Work() {
         <div className={styles.heading}>
           <div>
             <h1>All <em>projects</em></h1>
-            <p>I build AI tools for sales teams, online stores and interactive property tours.</p>
+            <p>My work as a Full-Stack AI Engineer spans AI sales tools, online stores and interactive property tours.</p>
           </div>
           <div role="group" aria-label="Project layout" className={styles.switcher}>
             <button type="button" aria-pressed={!list} onClick={() => setList(false)}>
